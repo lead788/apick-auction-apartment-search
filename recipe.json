@@ -1,0 +1,108 @@
+{
+  "id": "apick-auction-apartment-search",
+  "bin": "auction-apartment-search",
+  "title": "경매 아파트 물건 검색",
+  "description": "법원경매 아파트 물건을 지역·기간별로 찾아 감정가와 최저가를 표로 만듭니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "court",
+      "help": "법원 이름 앞부분"
+    },
+    {
+      "name": "kind",
+      "help": "물건 종류(아파트·토지 등)"
+    },
+    {
+      "name": "sido",
+      "help": "시·도"
+    },
+    {
+      "name": "sigungu",
+      "help": "시·군·구"
+    },
+    {
+      "name": "from",
+      "help": "매각기일 시작 YYYY-MM-DD"
+    },
+    {
+      "name": "to",
+      "help": "매각기일 끝 YYYY-MM-DD"
+    },
+    {
+      "name": "min",
+      "help": "최저가 하한(원)"
+    },
+    {
+      "name": "max",
+      "help": "최저가 상한(원)"
+    },
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/court_auction_search",
+      "params": {
+        "court": "{opt.court}",
+        "kind": "{opt.kind}",
+        "sido": "{opt.sido}",
+        "sigungu": "{opt.sigungu}",
+        "sale_date_from": "{opt.from}",
+        "sale_date_to": "{opt.to}",
+        "min_price_from": "{opt.min}",
+        "min_price_to": "{opt.max}",
+        "page": "{opt.page}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "사건번호",
+      "path": [
+        "caseNo"
+      ]
+    },
+    {
+      "name": "소재지",
+      "path": [
+        "address"
+      ]
+    },
+    {
+      "name": "감정가",
+      "path": [
+        "appraisedPrice"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "최저가",
+      "path": [
+        "minimumPrice"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "매각기일",
+      "path": [
+        "saleDate"
+      ],
+      "fmt": "date"
+    }
+  ],
+  "rows": {
+    "path": [
+      "items"
+    ]
+  },
+  "summary": [],
+  "noInputColumn": true
+}

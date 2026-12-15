@@ -1,0 +1,25 @@
+{
+  "name": "apick-auction-apartment-search",
+  "version": "1.0.0",
+  "description": "경매 아파트 물건 검색 — 법원경매 아파트 물건을 지역·기간별로 찾아 감정가와 최저가를 표로 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "auction-apartment-search": "bin/auction-apartment-search.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/auction-apartment-search.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "auction",
+    "apartment"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
